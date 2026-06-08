@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NATO Karşıtı Direniş — Veri & Gazetecilik</title>
+  <meta name="description" content="NATO, Tezkere ve Türkiye üzerine dört bölümlük gazetecilik projesi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red-dark:   #1a0001;
+      --red-mid:    #5C0002;
+      --red-light:  #8b0000;
+      --silver:     #A9A9A9;
+      --text-head:  #f8fafc;
+      --text-body:  #cbd5e1;
+      --text-muted: #94a3b8;
+      --violet:     #8b5cf6;
+      --violet-glow:rgba(139,92,246,0.35);
+      --teal:       #06b6d4;
+      --teal-glow:  rgba(6,182,212,0.3);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--red-dark);
+      color: var(--text-body);
+      font-family: 'Outfit', sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--text-head);
+      line-height: 1.2;
+    }
+
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { color: var(--text-head); }
+
+    /* ── SCROLL PROGRESS ──────────────────────────────────────── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0;
+      width: 0%; height: 4px; z-index: 9999;
+      background: linear-gradient(90deg, var(--violet), var(--teal));
+      box-shadow: 0 0 10px var(--violet);
+      transition: width 0.1s;
+    }
+
+    /* ── NAV ──────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      height: 60px;
+      background: rgba(26,0,1,0.75);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--text-head); letter-spacing: .06em;
+    }
+    .nav-logo span { color: var(--violet); text-shadow: 0 0 12px var(--violet-glow); }
+
+    .nav-pages {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-pages a {
+      font-size: .8rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-muted); border-bottom: 2px solid transparent;
+      padding-bottom: 2px; transition: color .2s, border-color .2s;
+    }
+    .nav-pages a:hover,
+    .nav-pages a.active { color: var(--text-head); border-color: var(--violet); }
+
+    /* ── PAGE SECTIONS ────────────────────────────────────────── */
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+
+    /* alternating layout: odd = img left, even = img right */
+    .page:nth-child(even) { direction: rtl; }
+    .page:nth-child(even) > * { direction: ltr; }
+
+    /* ── PHOTO PANEL ─────────────────────────────────────────── */
+    .photo-panel {
+      position: sticky; top: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .photo-panel img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      display: block;
+      filter: brightness(0.72) saturate(0.85);
+      transition: filter 0.6s;
+    }
+    .photo-panel:hover img { filter: brightness(0.85) saturate(1); }
+
+    /* dark gradient overlay on photo */
+    .photo-panel::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to right,
+        transparent 55%,
+        rgba(26,0,1,0.75) 100%
+      );
+      pointer-events: none;
+    }
+    .page:nth-child(even) .photo-panel::after {
+      background: linear-gradient(
+        to left,
+        transparent 55%,
+        rgba(26,0,1,0.75) 100%
+      );
+    }
+
+    /* page number badge on photo */
+    .page-badge {
+      position: absolute; top: 90px; left: 2rem; z-index: 10;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; font-weight: 700; line-height: 1;
+      color: rgba(255,255,255,0.08);
+      user-select: none; pointer-events: none;
+    }
+    .page:nth-child(even) .page-badge { left: auto; right: 2rem; }
+
+    /* ── TEXT PANEL ──────────────────────────────────────────── */
+    .text-panel {
+      padding: 100px 4rem 6rem 4rem;
+      background: linear-gradient(
+        180deg,
+        var(--red-dark) 0%,
+        #2d0003 40%,
+        #1f0002 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    .page-label {
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--violet);
+      text-shadow: 0 0 10px var(--violet-glow);
+      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .page-label::before {
+      content: '';
+      display: inline-block; width: 28px; height: 2px;
+      background: var(--violet);
+      box-shadow: 0 0 6px var(--violet-glow);
+    }
+
+    .page-title {
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 700; margin-bottom: 2rem;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.6);
+    }
+    .page-title em {
+      font-style: normal;
+      color: var(--violet);
+    }
+
+    .page-body {
+      font-size: 1.05rem;
+      color: var(--text-body);
+      max-width: 52ch;
+    }
+    .page-body p { margin-bottom: 1.4rem; }
+    .page-body p:last-child { margin-bottom: 0; }
+
+    /* glassmorphic callout */
+    .callout {
+      margin-top: 2.5rem;
+      background: rgba(139,92,246,0.08);
+      border: 1px solid rgba(139,92,246,0.3);
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-head);
+      backdrop-filter: blur(12px);
+      position: relative;
+    }
+    .callout::before {
+      content: '"';
+      position: absolute; top: -1rem; left: 1.5rem;
+      font-size: 4rem; line-height: 1;
+      color: var(--violet);
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* divider between pages */
+    .page-divider {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg,
+        transparent 0%, var(--violet) 30%, var(--teal) 70%, transparent 100%);
+      opacity: 0.3;
+    }
+
+    /* ── HERO / OPENER ────────────────────────────────────────── */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center,
+        rgba(92,0,2,0.6) 0%,
+        rgba(26,0,1,0.95) 70%
+      );
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 1.5rem;
+    }
+    .hero-tag {
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: .25em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      margin-bottom: 1.25rem;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.8);
+    }
+    .hero h1 span { color: var(--violet); }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-muted); max-width: 56ch; margin: 0 auto 3rem;
+    }
+    .hero-scroll {
+      display: inline-flex; flex-direction: column; align-items: center;
+      gap: .5rem; color: var(--text-muted); font-size: .8rem;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll svg { width: 20px; height: 20px; stroke: var(--violet); }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(8px); }
+    }
+
+
+
+    /* ── FOOTER ───────────────────────────────────────────────── */
+    footer {
+      background: rgba(10,0,0,0.9);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 4rem 2.5rem 3rem;
+      text-align: center;
+    }
+    footer p {
+      font-size: .85rem; color: var(--text-muted);
+      max-width: 640px; margin: 0 auto .75rem;
+    }
+    footer strong { color: var(--text-head); }
+
+    /* ── FADE-IN ANIMATION ────────────────────────────────────── */
+    .fade-in {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ───────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .page { grid-template-columns: 1fr; direction: ltr !important; }
+      .photo-panel {
+        position: relative; height: 60vw; min-height: 260px;
+      }
+      .photo-panel::after { background: linear-gradient(to bottom, transparent 60%, rgba(26,0,1,0.9) 100%) !important; }
+      .text-panel { padding: 3rem 1.5rem 4rem; min-height: auto; }
+      .page-badge { display: none; }
+      nav .nav-pages { display: none; }
+    
+    }
+  </style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div id="progress-bar"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo"><span>YZU</span> GAZETECİLİK</div>
+  <ul class="nav-pages">
+    <li><a href="#sayfa1" id="nav1">NATO Nedir?</a></li>
+    <li><a href="#sayfa2" id="nav2">NATO'nun İleri Karakolu</a></li>
+    <li><a href="#sayfa3" id="nav3">Kadınlar ve Savaş</a></li>
+    <li><a href="#sayfa4" id="nav4">NATO'ya Hayır</a></li>
+  </ul>
+</nav>
+
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  HERO                                                       -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>NATO:<br><span>Kanın ve Sermayenin</span><br>İttifakı</h1>
+    <p class="hero-sub">
+      Emperyalist savaş makinesini, Türkiye'nin rolünü ve halkın direnişini
+      dört bölümde inceliyoruz.
+    </p>
+    <a href="#sayfa1" class="hero-scroll" aria-label="Aşağı kaydır">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+      Okumaya başla
+    </a>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SAYFA 1 — NATO NEDİR?                                      -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="page" id="sayfa1">
+
+  <div class="photo-panel">
+    <div class="page-badge">01</div>
+    <img src="Tezkere .jpg" alt="NATO Tezkere Oylaması">
+  </div>
+
+  <div class="text-panel">
+    <p class="page-label fade-in">Bölüm 01 / NATO Nedir?</p>
+    <h2 class="page-title fade-in">NATO <em>nedir?</em></h2>
+    <div class="page-body">
+      <p class="fade-in">
+        NATO, İkinci Dünya Savaşı sonrasında ABD öncülüğünde kurulan
+        emperyalist bir savaş makinesidir. Temel amacı, yükselen sosyalist
+        hareketleri, halkların bağımsızlık mücadelelerini ve
+        anti-emperyalist direnişleri bastırarak kapitalist dünya düzenini
+        korumaktır.
+      </p>
+      <p class="fade-in">
+        "Hür dünya" söylemi altında hareket eden NATO, gerçekte uluslararası
+        sermayenin çıkarlarını savunan, ABD hegemonyasını sürdüren askerî
+        ve siyasal bir aygıt olarak işlev görmektedir.
+      </p>
+      <p class="fade-in">
+        NATO yalnızca askerî bir ittifak değil; aynı zamanda ABD'nin küresel
+        ekonomik düzenini koruyan temel güçlerden biridir. Türkiye gibi
+        ülkelerde NATO'nun etkisi yalnızca dış politikada değil, devletin iç
+        yapısında da görülmektedir.
+      </p>
+      <p class="fade-in">
+        NATO, bu yönüyle yalnızca dışsal bir askerî güç değil, aynı zamanda
+        derin devlet mekanizmalarının da temel dayanakalarından biri
+        olmuştur.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<div class="page-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SAYFA 2 — NATO'NUN İLERİ KARAKOLU: TÜRKİYE               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="page" id="sayfa2">
+
+  <div class="text-panel">
+    <p class="page-label fade-in">Bölüm 02 / Türkiye'nin Rolü</p>
+    <h2 class="page-title fade-in">NATO'nun <em>İleri Karakolu:</em> Türkiye</h2>
+    <div class="page-body">
+      <p class="fade-in">
+        Türkiye, NATO'ya katılmadan önce bile ABD desteğiyle kurulan askerî
+        yapılanmaların etkisi altına girmiştir. Soğuk Savaş döneminde
+        Moskova'ya en yakın NATO ülkesi olması nedeniyle NATO'nun en doğu
+        karakolu olarak görevlendirilmiştir.
+      </p>
+      <p class="fade-in">
+        1946'dan itibaren ordunun komuta kademesi ABD eğitiminden geçirilmiş,
+        ordu NATO'nun ve onun arkasındaki emperyalist çıkarların ordusu hâline
+        gelmiştir. Marshall Planı kapsamında yapılan karayolları ve limanlar
+        halkın refahı için değil, NATO'nun askerî ihtiyaçları için inşa
+        edilmiştir.
+      </p>
+      <p class="fade-in">
+        İncirlik başta olmak üzere kurulan üslerle Türkiye, siyasi olarak
+        ABD'ye ve ekonomik olarak AB'ye bağımlı bir ülke hâline gelmiştir.
+        SSCB dağıldıktan sonra da Türkiye, Orta Doğu ve Kafkasya'daki
+        emperyalist operasyonların bölgesel üssü olmaya devam etmiştir.
+      </p>
+    </div>
+  </div>
+
+  <div class="photo-panel">
+    <div class="page-badge">02</div>
+    <img src="filo.png" alt="Filo - NATO'nun İleri Karakolu">
+  </div>
+
+</section>
+
+<div class="page-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SAYFA 3 — KADINLAR VE SAVAŞ                               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="page" id="sayfa3">
+
+  <div class="photo-panel">
+    <div class="page-badge">03</div>
+    <img src="Kadın direnişleri.jpg" alt="Kadın Direnişleri">
+  </div>
+
+  <div class="text-panel">
+    <p class="page-label fade-in">Bölüm 03 / Kadınlar ve Savaş</p>
+    <h2 class="page-title fade-in">Savaşları <em>Devrimler</em> Bitirir,<br>Devrimleri ise <em>Kadınlar</em> Başlatır!</h2>
+    <div class="page-body">
+      <p class="fade-in">
+        Emperyalist paylaşım savaşı, sömürünün en çıplak ve en şiddetli
+        halidir ve bu şiddet en çok kadınların hayatında somutlanır. Kriz
+        dönemlerinde daha düşük ücretlerle ve daha güvencesiz koşullarda
+        çalıştırılan ilk kesim kadınlar olur.
+      </p>
+      <p class="fade-in">
+        Militarizm yalnızca silahlanma politikalarından ibaret değildir;
+        itaati, otoriteyi ve milliyetçiliği büyütürken kadınları belirlenmiş
+        rollere sıkıştırır. Bu nedenle savaşa karşı çıkmak yalnızca barış
+        istemek değil; aynı zamanda sömürüye, ataerkiye ve devlet şiddetine
+        karşı durmaktır.
+      </p>
+      <p class="fade-in">
+        Kadınların mücadelesini kendi saldırganlığına kalkan eden
+        emperyalizmin "kadınların özgürlüğü" diye bir derdi yoktur. Tarih
+        bize defalarca göstermiştir ki emperyalist paylaşım savaşlarını sona
+        erdiren örgütlü halkların mücadelesi ve devrimler olmuştur.
+      </p>
+      <div class="callout fade-in">
+        Devrimlerin başlangıç anlarında kadınların kolektif öfkesi ve
+        kararlılığı belirleyici olmuştur. Savaşları devrimler bitirir,
+        devrimleri ise kadınlar başlatır.
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="page-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SAYFA 4 — NATO'YA HAYIR = SAVAŞ'A HAYIR                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="page" id="sayfa4">
+
+  <div class="text-panel">
+    <p class="page-label fade-in">Bölüm 04 / Çağrı</p>
+    <h2 class="page-title fade-in">"NATO'ya Hayır" demek <em>"Savaş'a Hayır"</em> demektir</h2>
+    <div class="page-body">
+      <p class="fade-in">
+        Bugün 1955'te faaliyete geçen İncirlik Üssü'nün, 1980'de faaliyete
+        geçen Konya İleri Harekât Üssü'nün, 2012'de faaliyete geçen Kürecik
+        Radar İstasyonu'nun ve İzmir, Adana, İstanbul ve daha bilmediğimiz
+        illere yayılan karargahların, komutanlıkların kapatılması ve
+        NATO'dan çıkılması için mücadele etmek elzemdir.
+      </p>
+      <p class="fade-in">
+        Milliyetçilik, millî beka maskesi ardına sığınarak Amerikan üslerine
+        ve siyonizme tek söz söylemeyenler, aslında NATO'nun yerli
+        işbirlikçileridir. 12 Eylül işkencehanelerinden bugünkü Saray
+        Rejimi'ne kadar uzanan tüm bu süreçler birer NATO organizasyonudur.
+      </p>
+      <p class="fade-in">
+        Bugün yaşanabilir bir dünyanın önündeki en büyük engel, terör
+        örgütlerinin kurucusu olan NATO terör örgütüdür. Bugün Filistin
+        halkının özgürlüğü de İran halkının özgürlüğü de bizlerin özgürlüğü
+        de NATO denen kanlı örgütün yıkılmasıyla mümkündür.
+      </p>
+      <div class="callout fade-in">
+        Geleceğimiz cesaretimiz kadardır; bu yüzden tüm kadınları, işçileri
+        ve gençleri omuz omuza vererek emperyalist üslerin kapatılması ve
+        NATO'nun topraklarımızdan defedilmesi için NATO'ya karşı direnişi
+        büyütmeye çağırıyoruz.
+      </div>
+    </div>
+  </div>
+
+  <div class="photo-panel">
+    <div class="page-badge">04</div>
+    <img src="savaşa hayır.jpg" alt="Savaşa Hayır Eylemi">
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  FOOTER                                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<footer>
+  <p><strong>YZU Gazetecilik</strong> — Veri ve Araştırmacı Gazetecilik Projesi</p>
+  <p>Bu içerik bağımsız gazetecilik anlayışıyla üretilmiştir. Metinler ve fotoğraflar YZU Gazetecilik Arşivi'ne aittir.</p>
+  <p style="margin-top:1.5rem;font-size:.85rem;color:var(--text-muted);">Asel Yetkin 220401048 &amp; Huriye İclal Vural 220401004</p>
+  <p style="margin-top:.5rem;font-size:.75rem;opacity:.5;">© 2025 YZU Gazetecilik</p>
+</footer>
+
+<script>
+  // ── Progress bar ─────────────────────────────────────────────
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  // ── Fade-in on scroll ─────────────────────────────────────────
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── Active nav link + dots ────────────────────────────────────
+  const sections = ['hero','sayfa1','sayfa2','sayfa3','sayfa4'];
+  const navLinks = document.querySelectorAll('.nav-pages a');
+
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const id = e.target.id;
+      navLinks.forEach(a => a.classList.toggle('active',
+        a.getAttribute('href') === '#' + id
+      ));
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) sectionObserver.observe(el);
+  });
+</script>
+</body>
+</html>

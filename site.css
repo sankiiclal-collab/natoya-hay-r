@@ -1,0 +1,615 @@
+/* site.css - Custom Deep Red & Silver Editorial Theme */
+
+:root {
+  --bg-deep-red-dark: #2b0001;
+  --bg-deep-red-light: #5C0002;
+  --bg-silver-dark: #6e6e73;
+  --bg-silver-light: #A9A9A9;
+  
+  --text-header: #f8fafc;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+  
+  --accent-primary: #8b5cf6; /* Glowing Amethyst */
+  --accent-primary-glow: rgba(139, 92, 246, 0.4);
+  --accent-secondary: #06b6d4; /* Teal */
+  --accent-secondary-glow: rgba(6, 182, 212, 0.3);
+  
+  /* Demographic Palette */
+  --color-white: #e2e8f0;
+  --color-black: #38bdf8;
+  --color-hispanic: #ec4899;
+  --color-asian: #f59e0b;
+  --color-other: #10b981;
+}
+
+/* Global Styles */
+body {
+  background: linear-gradient(180deg, var(--bg-deep-red-dark) 0%, var(--bg-deep-red-light) 25%, #422a2b 50%, var(--bg-silver-dark) 80%, var(--bg-silver-light) 100%) no-repeat;
+  background-attachment: fixed;
+  color: var(--text-body);
+  font-family: 'Outfit', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-header);
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  margin-top: 0;
+}
+
+a {
+  color: var(--accent-secondary);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(6, 182, 212, 0.4);
+  transition: color 0.2s, border-color 0.2s;
+}
+a:hover {
+  color: var(--text-header);
+  border-bottom-color: var(--text-header);
+}
+
+/* Scroll Progress Bar */
+.scroll-progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  z-index: 2000;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  box-shadow: 0 0 8px var(--accent-primary);
+}
+
+/* Header & Navigation */
+.m-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  z-index: 1000;
+  background: rgba(43, 0, 1, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  box-sizing: border-box;
+}
+.m-nav__logo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-header);
+  border-bottom: none;
+}
+.m-nav__logo-accent {
+  color: var(--accent-primary);
+  text-shadow: 0 0 10px var(--accent-primary-glow);
+}
+.m-nav__tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* River Layout / Centered Text Column */
+.l-river {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  box-sizing: border-box;
+}
+.l-river p {
+  font-size: 1.125rem;
+  margin-bottom: 1.75rem;
+  color: var(--text-body);
+}
+
+/* Intro Header styling */
+.m-intro {
+  text-align: center;
+  padding: 6rem 1.5rem 4rem 1.5rem;
+}
+.m-intro__hed {
+  font-size: 3.5rem;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.m-intro__dek {
+  font-size: 1.5rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+.m-intro__meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.m-intro__meta__author a {
+  font-weight: 600;
+  color: var(--text-header);
+}
+
+/* Section divider */
+.m-section__subhed {
+  font-size: 2rem;
+  line-height: 1.3;
+  margin-top: 3rem;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid var(--accent-primary);
+  padding-left: 1rem;
+}
+
+/* Scrollytelling Panels Layout */
+.m-section.slides {
+  position: relative;
+  width: 100%;
+}
+
+.slides-graphic {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slides-annotations {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  max-width: 580px;
+  padding-bottom: 30vh;
+}
+
+.step {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.2;
+  transition: opacity 0.5s ease-in-out;
+}
+.step.is-active {
+  opacity: 1;
+}
+
+.text-container {
+  background: rgba(20, 0, 1, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s;
+  box-sizing: border-box;
+  width: 100%;
+}
+.step.is-active .text-container {
+  transform: scale(1.02);
+  border-color: var(--accent-primary-glow);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.text-container p {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+.text-container p.quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  margin-top: 1.25rem;
+  color: var(--text-header);
+  border-left: 2px solid var(--accent-secondary);
+  padding-left: 1rem;
+}
+
+/* Static Graphic Containers (Theming Filters) */
+.themed-graphic {
+  position: relative;
+  margin: 2rem 0;
+}
+.themed-graphic img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  filter: invert(0.92) hue-rotate(180deg) brightness(1.05) contrast(1.1);
+  opacity: 0.9;
+  transition: filter 0.3s, opacity 0.3s;
+}
+.themed-graphic:hover img {
+  opacity: 1;
+  filter: invert(0.92) hue-rotate(180deg) brightness(1.1) contrast(1.15);
+}
+
+/* Slide heading inside glassmorphic annotation cards */
+.slide-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-bottom: 0.75rem;
+  margin-top: 0;
+  text-shadow: 0 0 14px var(--accent-primary-glow);
+}
+
+/* Photo Slides (Section 1) */
+.cover-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease-in-out, visibility 1.2s;
+  z-index: 1;
+}
+.cover-image.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+.cover-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+.m-media-meta {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+/* Video Containers for Map scrollytelling */
+.video-container {
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease-in-out, visibility 0.6s;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #000;
+}
+.video-container.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+/* Map Timeline progress bar overlay */
+.small-maps {
+  position: absolute;
+  bottom: 80px;
+  left: 10%;
+  width: 80%;
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px;
+  box-sizing: border-box;
+}
+.small-maps.hidden {
+  display: none !important;
+}
+.small-map {
+  position: relative;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin-right: 8px;
+  flex-grow: 1;
+}
+.small-map:last-child {
+  margin-right: 0;
+}
+.small-map .bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--accent-primary);
+  border-radius: 4px;
+  box-shadow: 0 0 6px var(--accent-primary-glow);
+}
+.small-map .num, .small-map .start-date, .small-map .start-num, .small-map .mid-num, .small-map .end-num, .small-map .end-date {
+  position: absolute;
+  font-size: 0.68rem;
+  color: var(--text-header);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.small-map .start-num { left: 5px; top: 6px; }
+.small-map .start-date { left: 5px; bottom: 6px; }
+.small-map .end-num { right: 5px; top: 6px; }
+.small-map .end-date { right: 5px; bottom: 6px; }
+.small-map .mid-num {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 6px;
+  color: var(--accent-secondary);
+}
+.small-map .hidden {
+  display: none;
+}
+
+/* Custom D3 SVG Charts styles (Midnight Slate) */
+.slides-graphic .graphic {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  max-width: 900px;
+  padding: 0 2rem;
+}
+.slides-graphic svg {
+  overflow: visible;
+  max-width: 100%;
+  max-height: 90vh;
+}
+
+/* Stacked Charts layout */
+.race-block rect, .age-block rect {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), height 0.5s, width 0.5s;
+  filter: drop-shadow(0 2px 8px rgba(139, 92, 246, 0.25));
+}
+
+/* Connected Polygons in charts */
+polygon {
+  transition: opacity 0.5s, points 0.5s;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.1));
+}
+
+/* Hide helper classes */
+.hidden {
+  display: none !important;
+}
+
+/* Headings in charts */
+text.head-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  fill: var(--text-header) !important;
+}
+text.head-text.deaths {
+  fill: var(--accent-primary) !important;
+}
+text.head-text.cases {
+  fill: var(--accent-secondary) !important;
+}
+text.head-text.pop {
+  fill: var(--text-body) !important;
+}
+
+/* Values inside bars */
+text.race-value, text.age-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  fill: #090d16 !important; /* contrast on colored bars */
+  text-anchor: middle;
+}
+
+/* Labels outside bars */
+text.race-label, text.age-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  fill: var(--text-muted) !important;
+  text-anchor: right;
+}
+
+/* Months label at top of monthly bars */
+text.month-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  fill: var(--text-muted) !important;
+  text-anchor: middle;
+}
+
+/* Demographic colors applied to SVG groups */
+.race.White rect { fill: url(#white-grad); }
+.race.Black rect { fill: url(#black-grad); }
+.race.Hispanic rect { fill: url(#hispanic-grad); }
+.race.Asian rect { fill: url(#asian-grad); }
+.race.Other rect { fill: url(#other-grad); }
+
+.race.White polygon { fill: url(#white-grad); fill-opacity: 0.15 !important; }
+.race.Black polygon { fill: url(#black-grad); fill-opacity: 0.15 !important; }
+.race.Hispanic polygon { fill: url(#hispanic-grad); fill-opacity: 0.15 !important; }
+.race.Asian polygon { fill: url(#asian-grad); fill-opacity: 0.15 !important; }
+.race.Other polygon { fill: url(#other-grad); fill-opacity: 0.15 !important; }
+
+/* Age colors */
+.age.a80 rect { fill: url(#age-80-grad); }
+.age.a70-79 rect { fill: url(#age-70-grad); }
+.age.a60-69 rect { fill: url(#age-60-grad); }
+.age.a50-59 rect { fill: url(#age-50-grad); }
+.age.a40-49 rect { fill: url(#age-40-grad); }
+.age.a30-39 rect { fill: url(#age-30-grad); }
+.age.a20-29 rect { fill: url(#age-20-grad); }
+.age.a10-19 rect { fill: url(#age-10-grad); }
+.age.a0-9 rect { fill: url(#age-0-grad); }
+
+.age.a80 polygon { fill: url(#age-80-grad); fill-opacity: 0.15 !important; }
+.age.a70-79 polygon { fill: url(#age-70-grad); fill-opacity: 0.15 !important; }
+.age.a60-69 polygon { fill: url(#age-60-grad); fill-opacity: 0.15 !important; }
+.age.a50-59 polygon { fill: url(#age-50-grad); fill-opacity: 0.15 !important; }
+.age.a40-49 polygon { fill: url(#age-40-grad); fill-opacity: 0.15 !important; }
+.age.a30-39 polygon { fill: url(#age-30-grad); fill-opacity: 0.15 !important; }
+.age.a20-29 polygon { fill: url(#age-20-grad); fill-opacity: 0.15 !important; }
+.age.a10-19 polygon { fill: url(#age-10-grad); fill-opacity: 0.15 !important; }
+.age.a0-9 polygon { fill: url(#age-0-grad); fill-opacity: 0.15 !important; }
+
+/* Age highlight in scrollytelling step 3-2 */
+.age.stronger rect {
+  filter: drop-shadow(0 0 8px var(--accent-secondary-glow));
+  stroke: var(--accent-secondary);
+  stroke-width: 1.5px;
+}
+
+/* Yearly chart bar highlight */
+.yr-block.stronger,
+.yr-Libya rect,
+.yr-Diger rect {
+  filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.5));
+  stroke: var(--accent-secondary);
+  stroke-width: 1.5px;
+}
+
+/* Ensure .step active state indicator works for all sections */
+section.slides.set-2 .step.is-active .text-container,
+section.slides.set-3 .step.is-active .text-container,
+section.slides.set-4 .step.is-active .text-container {
+  border-color: var(--accent-primary-glow);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Static overlays text adjustments (ai2html overlays) */
+.ai2html p {
+  font-family: 'Outfit', sans-serif !important;
+  color: var(--text-header) !important;
+}
+.ai2html .g-pstyle0 {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 700 !important;
+  color: var(--accent-primary) !important;
+}
+.ai2html .g-pstyle1, .ai2html .g-pstyle4, .ai2html .g-pstyle5, .ai2html .g-pstyle10 {
+  color: var(--text-muted) !important;
+}
+.ai2html .g-pstyle2, .ai2html .g-pstyle3 {
+  font-weight: 600 !important;
+}
+.ai2html .g-pstyle6 {
+  font-style: italic !important;
+  color: var(--text-body) !important;
+  line-height: 1.4 !important;
+}
+.ai2html .g-white-layer, .ai2html .g-black-layer {
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Methodology / Footer */
+footer {
+  background: rgba(18, 0, 1, 0.85);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 5rem 2rem 3rem 2rem;
+  margin-top: 6rem;
+  box-sizing: border-box;
+}
+footer h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-header);
+}
+footer section {
+  max-width: 800px;
+  margin: 0 auto 4rem auto;
+}
+footer section:last-child {
+  margin-bottom: 0;
+}
+footer p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+footer strong {
+  color: var(--text-header);
+}
+
+.credits-inline {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 2rem;
+  margin-top: 3rem;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .m-intro__hed {
+    font-size: 2.2rem;
+  }
+  .m-nav {
+    padding: 0 1rem;
+  }
+  .slides-annotations {
+    max-width: 90%;
+  }
+  .text-container {
+    padding: 1.5rem;
+  }
+  .text-container p {
+    font-size: 1.05rem;
+  }
+  .small-maps {
+    bottom: 40px;
+    width: 92%;
+    left: 4%;
+  }
+  .l-river {
+    padding: 3rem 1rem;
+  }
+}
